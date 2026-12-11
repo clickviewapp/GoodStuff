@@ -128,7 +128,7 @@ public abstract class BaseSnowflakeRepository(ISnowflakeConnectionFactory connec
     private async Task<T> WrapAsync<T>(Func<SnowflakeDbConnection, CommandDefinition, Task<T>> func,
         bool write, string sql, object? param, CancellationToken cancellationToken)
     {
-#if NETSTANDARD2_1_OR_GREATER || NET6_0_OR_GREATER
+#if NET
         await using var conn = write ? GetWriteConnection() : GetReadConnection();
 #else
         using var conn = write ? GetWriteConnection() : GetReadConnection();
