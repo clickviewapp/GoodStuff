@@ -11,7 +11,7 @@ internal sealed class TokenValidatorOptionsConfigureOptions(
 
     public void PostConfigure(string? name, TokenValidatorOptions options)
     {
-        options = options ?? throw new ArgumentNullException(nameof(options));
+        ArgumentNullException.ThrowIfNull(options);
 
         options.Authority ??= _handlerOptions.Authority;
         options.DefaultAudience ??= _handlerOptions.DefaultAudience;

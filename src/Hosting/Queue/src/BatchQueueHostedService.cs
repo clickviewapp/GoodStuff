@@ -34,7 +34,7 @@ public abstract class BatchQueueHostedService<TMessage, TOptions> : BaseQueueHos
     protected BatchQueueHostedService(IOptions<TOptions> options, IQueueClient queueClient,
         ILoggerFactory loggerFactory) : base(options, queueClient, loggerFactory)
     {
-        _currentBuffer = new List<TMessage>(Options.BatchSize);
+        _currentBuffer = [with(capacity: Options.BatchSize)];
     }
 
     /// <inheritdoc />

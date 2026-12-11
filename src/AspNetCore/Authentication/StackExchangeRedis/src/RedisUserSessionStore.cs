@@ -77,9 +77,9 @@ public class RedisUserSessionStore : IUserSessionStore
 
         var session = await GetInternalAsync(key, token);
 
-        var keysToDelete = session?.SessionId == null
-            ? new[] { _keyPrefix.Append(key) }
-            : new[] { _keyPrefix.Append(key), GetSessionIdKey(session.SessionId) };
+        RedisKey[] keysToDelete = session?.SessionId == null
+            ? [_keyPrefix.Append(key)]
+            : [_keyPrefix.Append(key), GetSessionIdKey(session.SessionId)];
 
         // Delete both the session and the session id lookup
         await _database.KeyDeleteAsync(keysToDelete);
@@ -95,7 +95,7 @@ public class RedisUserSessionStore : IUserSessionStore
 
         if (!sessionKey.HasValue) return;
 
-        var keys = new[] { _keyPrefix.Append(sessionKey.ToString()), GetSessionIdKey(sessionId) };
+        RedisKey[] keys = [_keyPrefix.Append(sessionKey.ToString()), GetSessionIdKey(sessionId)];
 
         // Delete both the session and the session id lookup
         await _database.KeyDeleteAsync(keys);

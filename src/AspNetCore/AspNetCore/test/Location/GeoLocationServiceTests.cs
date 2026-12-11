@@ -23,7 +23,7 @@ public class GeoLocationServiceTests
             ContinentCode = "test-3"
         });
 
-        var service = new GeoLocationService(new[] { provider }, NullLogger<GeoLocationService>.Instance);
+        var service = new GeoLocationService([provider], NullLogger<GeoLocationService>.Instance);
 
         var location = await service.GetGeoLocationInfoAsync(httpContext, CancellationToken.None);
 

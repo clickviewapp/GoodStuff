@@ -8,21 +8,12 @@ namespace ClickView.GoodStuff.AspNetCore.Middleware.DefaultHeaders
     /// <summary>
     /// Middleware to add a set of default headers specified in <see cref="DefaultHeadersMiddlewareOptions"/> to every response
     /// </summary>
-    public class DefaultHeadersMiddleware
+    /// <param name="next"></param>
+    /// <param name="options"></param>
+    public class DefaultHeadersMiddleware(RequestDelegate next, IOptions<DefaultHeadersMiddlewareOptions> options)
     {
-        private readonly RequestDelegate _next;
-        private readonly DefaultHeadersMiddlewareOptions _options;
-
-        /// <summary>
-        /// Creates a new <see cref="DefaultHeadersMiddleware"/>
-        /// </summary>
-        /// <param name="next"></param>
-        /// <param name="options"></param>
-        public DefaultHeadersMiddleware(RequestDelegate next, IOptions<DefaultHeadersMiddlewareOptions> options)
-        {
-            _next = next;
-            _options = options.Value;
-        }
+        private readonly RequestDelegate _next = next;
+        private readonly DefaultHeadersMiddlewareOptions _options = options.Value;
 
         /// <summary>
         /// Invokes the logic of the middleware

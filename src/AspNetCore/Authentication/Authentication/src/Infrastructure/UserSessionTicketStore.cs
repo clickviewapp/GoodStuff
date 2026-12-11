@@ -40,7 +40,7 @@ internal sealed class UserSessionTicketStore(
     {
         var userSession = await userSessionStore.GetAsync(key);
         if (userSession == null)
-            return null!;
+            return null;
 
         var ticket = ticketSerializer.Deserialize(userSession.Ticket);
         if (ticket != null)
@@ -52,7 +52,7 @@ internal sealed class UserSessionTicketStore(
 
         await RemoveAsync(key);
 
-        return null!;
+        return null;
     }
 
     public Task RemoveAsync(string key)

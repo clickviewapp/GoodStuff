@@ -7,36 +7,38 @@ using Microsoft.Extensions.Options;
 
 public static class ApplicationBuilderExtensions
 {
-    public static IApplicationBuilder UseVersionPage(this IApplicationBuilder app,
-        PathString path, ApplicationInformation information)
+    extension(IApplicationBuilder app)
     {
-        ArgumentNullException.ThrowIfNull(app);
-        ArgumentNullException.ThrowIfNull(information);
+        public IApplicationBuilder UseVersionPage(PathString path, ApplicationInformation information)
+        {
+            ArgumentNullException.ThrowIfNull(app);
+            ArgumentNullException.ThrowIfNull(information);
 
-        UseVersionPageCore(app, path, [information]);
+            app.UseVersionPageCore(path, [information]);
 
-        return app;
-    }
+            return app;
+        }
 
-    public static IApplicationBuilder UseVersionPage(this IApplicationBuilder app,
-        PathString path, ApplicationInformation information, VersionPageOptions options)
-    {
-        ArgumentNullException.ThrowIfNull(app);
-        ArgumentNullException.ThrowIfNull(information);
-        ArgumentNullException.ThrowIfNull(options);
+        public IApplicationBuilder UseVersionPage(PathString path, ApplicationInformation information,
+            VersionPageOptions options)
+        {
+            ArgumentNullException.ThrowIfNull(app);
+            ArgumentNullException.ThrowIfNull(information);
+            ArgumentNullException.ThrowIfNull(options);
 
-        UseVersionPageCore(app, path, [information, Options.Create(options)]);
+            app.UseVersionPageCore(path, [information, Options.Create(options)]);
 
-        return app;
-    }
+            return app;
+        }
 
-    private static void UseVersionPageCore(this IApplicationBuilder app, PathString path, object[] args)
-    {
-        app.MapWhen(Predicate, b => b.UseMiddleware<VersionPageMiddleware>(args));
+        private void UseVersionPageCore(PathString path, object[] args)
+        {
+            app.MapWhen(Predicate, b => b.UseMiddleware<VersionPageMiddleware>(args));
 
-        return;
+            return;
 
-        bool Predicate(HttpContext c) => c.Request.Path.StartsWithSegments(path, out var remaining) &&
-                                         string.IsNullOrEmpty(remaining);
+            bool Predicate(HttpContext c) => c.Request.Path.StartsWithSegments(path, out var remaining) &&
+                                             string.IsNullOrEmpty(remaining);
+        }
     }
 }

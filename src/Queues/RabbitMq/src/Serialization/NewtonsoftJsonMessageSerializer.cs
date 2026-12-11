@@ -3,17 +3,12 @@ namespace ClickView.GoodStuff.Queues.RabbitMq.Serialization;
 using System.Text;
 using Newtonsoft.Json;
 
-public class NewtonsoftJsonMessageSerializer : IMessageSerializer
+public class NewtonsoftJsonMessageSerializer(JsonSerializerSettings settings) : IMessageSerializer
 {
-    private readonly JsonSerializerSettings _settings;
+    private readonly JsonSerializerSettings _settings = settings;
 
     public NewtonsoftJsonMessageSerializer() : this(GetDefaultSettings())
     {
-    }
-
-    public NewtonsoftJsonMessageSerializer(JsonSerializerSettings settings)
-    {
-        _settings = settings;
     }
 
     public static JsonSerializerSettings GetDefaultSettings()

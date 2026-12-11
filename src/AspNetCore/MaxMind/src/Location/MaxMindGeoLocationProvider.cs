@@ -11,20 +11,12 @@ using global::MaxMind.GeoIP2.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-internal class MaxMindGeoLocationProvider : IGeoLocationProvider
+internal class MaxMindGeoLocationProvider(
+    IMaxMindClient client,
+    ILogger<MaxMindGeoLocationProvider> logger)
+    : IGeoLocationProvider
 {
     private readonly TaskSingle<IPAddress> _taskSingle = new();
-
-    private readonly ILogger<MaxMindGeoLocationProvider> _logger;
-    private readonly IMaxMindClient _client;
-
-    public MaxMindGeoLocationProvider(
-        IMaxMindClient client,
-        ILogger<MaxMindGeoLocationProvider> logger)
-    {
-        _logger = logger;
-        _client = client;
-    }
 
     public async ValueTask<GeoLocationInfo?> GetGeoLocationInfoAsync(HttpContext httpContext,
         CancellationToken cancellationToken = default)
@@ -48,7 +40,7 @@ internal class MaxMindGeoLocationProvider : IGeoLocationProvider
         }
         catch (GeoIP2Exception ex)
         {
-            _logger.LogError(ex, "Failed to fetch country from MaxMind");
+            logger.LogError(ex, "Failed to fetch country from MaxMind");
             return null;
         }
     }
@@ -57,7 +49,7 @@ internal class MaxMindGeoLocationProvider : IGeoLocationProvider
     {
         return _taskSingle.RunAsync(ipAddress, async (_, ct) =>
         {
-            var response = await _client.CountryAsync(ipAddress, ct);
+            var response = await client.CountryAsync(ipAddress, ct);
 
             if (response.Country.IsoCode is null)
                 return null;

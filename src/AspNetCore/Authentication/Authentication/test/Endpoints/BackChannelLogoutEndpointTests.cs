@@ -25,7 +25,7 @@ public class BackChannelLogoutEndpointTests
             {
                 ContentType = "application/x-www-form-urlencoded",
                 Form = logoutToken == null
-                    ? new FormCollection(new Dictionary<string, StringValues>())
+                    ? new FormCollection([])
                     : new FormCollection(new Dictionary<string, StringValues> {["logout_token"] = logoutToken})
             }
         };

@@ -7,7 +7,7 @@ namespace ClickView.GoodStuff.Repositories.Abstractions
 
     public abstract class RepositoryConnectionOptions
     {
-        private readonly Dictionary<string, string> _parameters = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, string> _parameters = [with(StringComparer.OrdinalIgnoreCase)];
 
         protected void SetParameter(string key, string? value)
         {

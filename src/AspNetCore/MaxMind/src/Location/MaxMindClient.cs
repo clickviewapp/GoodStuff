@@ -6,18 +6,11 @@ using System.Threading.Tasks;
 using global::MaxMind.GeoIP2;
 using global::MaxMind.GeoIP2.Responses;
 
-internal class MaxMindClient : IMaxMindClient
+internal class MaxMindClient(WebServiceClient client) : IMaxMindClient
 {
-    private readonly WebServiceClient _client;
-
-    public MaxMindClient(WebServiceClient client)
-    {
-        _client = client;
-    }
-
     public Task<CountryResponse> CountryAsync(IPAddress ipAddress, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return _client.CountryAsync(ipAddress);
+        return client.CountryAsync(ipAddress);
     }
 }

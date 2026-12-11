@@ -13,7 +13,7 @@ public class VaultConfigLoader(IVaultClient vaultClient, string path, string? mo
                          $"Failed to read secrets for Path '{path}' at MountPoint '{mountPoint}'");
 
         // The items dictionary needs to be case insensitive
-        var result = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+        Dictionary<string, string?> result = [with(StringComparer.OrdinalIgnoreCase)];
 
         // Populate the result dictionary
         foreach (var secretData in secret.Data.Data)

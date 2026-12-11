@@ -36,7 +36,7 @@ internal static class TestLogoutTokens
         bool includeExpiry = true,
         DateTime? expires = null)
     {
-        var claims = new Dictionary<string, object>();
+        Dictionary<string, object> claims = [];
 
         if (subject != null)
             claims[JwtRegisteredClaimNames.Sub] = subject;
