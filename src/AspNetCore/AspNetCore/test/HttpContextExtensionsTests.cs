@@ -5,7 +5,6 @@ using Xunit;
 
 public class HttpContextExtensionsTests
 {
-    // Endpoints marked with the ajax attribute are detected.
     [Fact]
     public void IsAjaxEndpoint_EndpointWithAjaxAttribute_ReturnsTrue()
     {
@@ -16,7 +15,6 @@ public class HttpContextExtensionsTests
         Assert.True(context.IsAjaxEndpoint());
     }
 
-    // Endpoints without the ajax attribute are not treated as ajax.
     [Fact]
     public void IsAjaxEndpoint_EndpointWithoutAjaxAttribute_ReturnsFalse()
     {
@@ -26,11 +24,10 @@ public class HttpContextExtensionsTests
         Assert.False(context.IsAjaxEndpoint());
     }
 
-    // Requests that have not been routed to an endpoint are not treated as ajax.
     [Fact]
     public void IsAjaxEndpoint_NoEndpoint_ReturnsFalse()
     {
-        var context = CreateContext(null);
+        var context = CreateContext(endpoint: null);
 
         Assert.False(context.IsAjaxEndpoint());
     }
