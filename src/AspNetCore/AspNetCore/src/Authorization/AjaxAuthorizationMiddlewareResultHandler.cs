@@ -25,16 +25,7 @@ namespace ClickView.GoodStuff.AspNetCore.Authorization
         public Task HandleAsync(RequestDelegate next, HttpContext context, AuthorizationPolicy policy,
             PolicyAuthorizationResult authorizeResult)
         {
-            var endpoint = context.GetEndpoint();
-
-            // If we have no endpoint, fall back to the default handler
-            if (endpoint == null)
-                return _handler.HandleAsync(next, context, policy, authorizeResult);
-
-            var ajaxAttribute = endpoint.Metadata.GetMetadata<AjaxControllerAttribute>();
-
-            // If we have no attribute, fall back to the default handler
-            if (ajaxAttribute == null)
+            if (!context.IsAjaxEndpoint())
                 return _handler.HandleAsync(next, context, policy, authorizeResult);
 
             if (authorizeResult.Challenged)
