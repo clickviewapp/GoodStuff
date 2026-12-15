@@ -11,12 +11,11 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
-        <PackageReference Include="System.Text.Json" Version="11.0.1" />
     </ItemGroup>
 
     <!-- Pins a patched version of a vulnerable transitive dependency from Microsoft.IdentityModel. -->
     <ItemGroup>
-        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     </ItemGroup>
 
     <ItemGroup>
